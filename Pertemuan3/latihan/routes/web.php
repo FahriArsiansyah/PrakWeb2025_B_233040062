@@ -4,27 +4,20 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Home route: use PostController to provide posts to the Home view
+Route::get('/', [PostController::class, 'home']);
 
-Route::get('/home', function () {
-    return view('home', ['title' => 'home']);
-});
+
+
+Route::get('/categories', [CategoryController::class, 'index']);
+// Route to show posts (uses PostController which passes $posts to the view)
+Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
+// legacy /post route kept for compatibility (optional)
+Route::get('/post', [PostController::class, 'index']);
+
 
 Route::get('/about', function () {
-    return view('about', ['title' => 'about']);
+    return view('About');
 });
 
-Route::get('/blog', function () {
-    return view('blog', ['title' => 'blog']);
-});
-
-// Resource routes for posts and categories (CRUD)
-
-
-//route untuk memanggil method di PostController
-Route::resource('posts', PostController::class);
-
-//route untuk memanggil method di CategoryController
-Route::resource('categories', CategoryController::class);
+// Route untuk memanggil method di PostController

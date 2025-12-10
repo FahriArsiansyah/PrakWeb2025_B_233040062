@@ -1,6 +1,7 @@
-<x-layout>
+<x-layout/>
+    {{-- Cara memanggil slot $title yang telah dibuat --}}
     <x-slot:title>
-        {{ $title }}
+        About
     </x-slot:title>
-    <p class="text-xl">Halaman about</p>
+    <h1>Halaman About</h1>
 </x-layout>

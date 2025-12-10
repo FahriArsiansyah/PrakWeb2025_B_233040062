@@ -12,23 +12,34 @@ class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        for ($i = 1; $i <= 5; $i++) {
-            User::factory()->create([
+        // 1. Membuat 10 User manual
+        for ($i = 1; $i <= 10; $i++) {
+            User::create([
                 'name' => 'User ' . $i,
-                'username' => 'user' . $i,
-                'email' => 'user' . $i . '@example.com',
+                'email' => "user{$i}@example.com",
                 'password' => bcrypt('password'),
             ]);
         }
-        Category::factory(5)->create();
 
-        Post::factory(10)->recycle(User::all())->recycle(Category::all())->create();
+        // 2. Membuat Category manual
+        $categories = [
+            ['name' => 'Teknologi'],
+            ['name' => 'Olahraga'],
+            ['name' => 'Politik'],
+            ['name' => 'Kuliner'],
+            ['name' => 'Musik'],
+        ];
+
+        foreach ($categories as $cat) {
+            Category::create($cat);
+        }
+
+        // 3. Membuat 50 Post otomatis
+        Post::factory(50)
+            ->recycle(User::all())        // pilih user random
+            ->recycle(Category::all())    // pilih category random
+            ->create();
     }
 }
