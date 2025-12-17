@@ -28,7 +28,7 @@
     <!-- FOOTER -->
     <footer class="bg-white border-t mt-10">
         <div class="max-w-7xl mx-auto text-center py-5 text-gray-500">
-            © {{ date('Y') }} Laravel App — All Rights Reserved
+            © {{ date('Y') }} By Fahri Sigma
         </div>
     </footer>
 

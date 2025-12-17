@@ -13,7 +13,6 @@ class PostController extends Controller
         return view('posts.index', compact('posts'));
     }
 
-    // Home page: show latest posts (used by route `/`)
     public function home()
     {
         $posts = Post::latest()->take(6)->get();
